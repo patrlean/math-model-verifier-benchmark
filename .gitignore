@@ -1,0 +1,41 @@
+# ── 答案：绝不以明文提交 ─────────────────────────────────────────
+# 威胁模型：防止大规模机器语料收集把答案一并抓走。
+# 人工去别处找原论文做 diff 不在防护范围内（已与作者确认）。
+#
+# 下面这些文件里有逐字的真值（find/replace/ground_truth/target_chunk），
+# 一旦被爬虫抓取即等同于答案泄露。答案统一以密文形式存在
+# sealed/answers.enc，密钥在仓库之外。
+paper_defects/
+problem_defects/
+answers/*.json
+!answers/README.md
+build/mutants.json
+build/review-all.json
+build/review6.json
+build/review*.csv
+build/handout/manifest.json
+
+# build/handout/papers/ 是 50 变异体 + 50 干净原文混排、编号 P001..P100
+# 不区分类别的评测集。掺入的干净论文均不是任何变异体的母本，因此集合内部
+# 无法 diff 出答案，verifier 也无法假定「每篇都有缺陷」——这个构造是为了
+# 防答案泄露，成立。
+#
+# 但它装的是 MCM 论文全文，版权属 COMAP，与本仓库 README 的版权条款
+# 冲突，因此不提交。拿到密钥的人 unlock 后，用自己那份语料重跑
+# gate → mutate → export 即可在本地得到完全相同的一份。
+build/handout/papers/
+
+# 中间产物：体量大且是语料全文的冗余副本，不提交
+build/gate-*.json
+build/gate-*.log
+build/feature-cache.json
+build/picked.json
+
+# 密钥绝不入库
+*.key
+.env
+
+# ── 常规 ──────────────────────────────────────────────────────────
+__pycache__/
+*.pyc
+.DS_Store
